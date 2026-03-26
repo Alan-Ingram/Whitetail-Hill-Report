@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SEO Authority Donut Chart (Dark Mode)</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --text:#e7eefc;
+      --muted:#a9b6d3;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(1200px 800px at 10% 0%, rgba(79,140,255,.12), transparent 55%),
+        radial-gradient(900px 600px at 95% 10%, rgba(255,120,180,.10), transparent 55%),
+        radial-gradient(900px 700px at 40% 100%, rgba(70,220,170,.10), transparent 55%),
+        var(--bg);
+      color:var(--text);
+    }
+    .wrap{ max-width:1200px; margin:0 auto; padding:28px 18px 44px; }
+
+    header{ display:flex; gap:14px; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; margin-bottom:14px; }
+    h1{ font-size:18px; margin:0; font-weight:700; }
+    .sub{ margin:0; color:var(--muted); font-size:13px; line-height:1.4; max-width:80ch; }
+
+    .layout{ display:grid; grid-template-columns: 520px 1fr; gap:16px; align-items:start; }
+    @media (max-width: 980px){ .layout{ grid-template-columns: 1fr; } }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hd{
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01));
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+    }
+    .title{
+      font-size: 13px;
+      letter-spacing:.25px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(10,14,22,.55);
+      color: var(--muted);
+      font-size: 12px;
+      white-space:nowrap;
+    }
+    .chip strong{ color: var(--text); font-weight: 700; }
+
+    .chartArea{
+      padding: 14px 10px 16px;
+      display:grid;
+      place-items:center;
+      background: radial-gradient(700px 420px at 50% 45%, rgba(255,255,255,.06), transparent 65%);
+    }
+    svg{ display:block; width: min(520px, 92vw); height: auto; }
+
+    .slice{
+      cursor: pointer;
+      transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+      transform-origin: 260px 260px;
+      filter: drop-shadow(0 6px 16px rgba(0,0,0,.35));
+      outline: none;
+    }
+    .slice:hover{ transform: scale(1.015); filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+    .slice.dim{ opacity: .28; }
+    .slice:focus-visible{ opacity: 1; filter: drop-shadow(0 10px 24px rgba(0,0,0,.65)); }
+
+    .centerLabel{ text-anchor: middle; dominant-baseline: middle; pointer-events:none; }
+    .centerLabel .big{ font-size: 24px; font-weight: 800; fill: var(--text); }
+    .centerLabel .small{ font-size: 12px; fill: var(--muted); }
+    .centerLabel .tiny{ font-size: 11px; fill: rgba(169,182,211,.9); }
+
+    .legend{ padding: 10px 12px 14px; }
+    .legendTop{ padding: 10px 12px 0; display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .search{ width: 100%; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .search input{
+      flex: 1 1 260px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(10,14,22,.55);
+      color: var(--text);
+      outline: none;
+    }
+    .search input::placeholder{ color: rgba(169,182,211,.7); }
+    .note{ color: var(--muted); font-size: 12px; line-height: 1.4; }
+
+    .legendList{ margin-top: 10px; display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 12px; }
+    @media (max-width: 980px){ .legendList{ grid-template-columns: 1fr; } }
+
+    .item{
+      display:flex; gap:10px; align-items:flex-start;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(10,14,22,.35);
+      transition: background .12s ease, border-color .12s ease, transform .12s ease;
+    }
+    .item:hover{ background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.14); transform: translateY(-1px); }
+    .swatch{
+      width: 12px; height: 12px;
+      border-radius: 3px;
+      margin-top: 3px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.12);
+      flex: 0 0 auto;
+    }
+    .meta{ min-width:0; display:flex; flex-direction:column; gap:4px; }
+    .nameRow{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+    .name{
+      font-size: 13px; font-weight: 700; color: var(--text);
+      min-width: 0; overflow:hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .score{ font-size: 12px; color: var(--muted); white-space:nowrap; }
+    .spec{
+      font-size: 12px; color: rgba(169,182,211,.9);
+      overflow:hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .link{
+      font-size: 12px; color: rgba(120,180,255,.95);
+      text-decoration: none;
+      overflow:hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .link:hover{ text-decoration: underline; }
+
+    .tooltip{
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .12s ease, transform .12s ease;
+      padding: 10px 12px;
+      max-width: 380px;
+      border-radius: 12px;
+      background: rgba(9, 12, 18, .92);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 18px 50px rgba(0,0,0,.6);
+      backdrop-filter: blur(8px);
+    }
+    .tooltip.show{ opacity: 1; transform: translateY(0); }
+    .tooltip .t1{ font-size: 13px; font-weight: 800; margin:0 0 4px; }
+    .tooltip .t2{ font-size: 12px; color: var(--muted); margin:0; line-height: 1.35; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Market share by SEO Authority</h1>
+        <p class="sub">
+          Market share here is computed as <strong>score ÷ total score</strong>. Hover for share %.
+        </p>
+      </div>
+      <div class="chip" id="totalsChip">Total score: <strong>—</strong></div>
+    </header>
+
+    <div class="layout">
+      <section class="card">
+        <div class="hd">
+          <div class="title">Donut</div>
+          <div class="chip" id="countChip">Websites: <strong>—</strong></div>
+        </div>
+        <div class="chartArea">
+          <svg id="chart" viewBox="0 0 520 520" role="img" aria-label="Donut chart of SEO authority scores"></svg>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="hd">
+          <div class="title">Legend (score + market share)</div>
+          <div class="chip">Hover highlights</div>
+        </div>
+
+        <div class="legendTop">
+          <div class="search">
+            <input id="filter" type="text" placeholder="Filter by website or specialization…" />
+            <div class="note">Filtering dims non-matching slices.</div>
+          </div>
+        </div>
+
+        <div class="legend" id="legend"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip" aria-hidden="true"></div>
+
+  <script>
+    // ---- Data ----
+    const data = [
+      { name:"Whitetail Hill Chestnuts", link:"https://whitetailhillchestnuts.com/", score:14, specialization:"Hybrid Chestnuts / Wildlife Focus" },
+      { name:"Chestnut Hill Outdoors", link:"https://chestnuthilloutdoors.com/", score:42, specialization:"Dunstan Chestnuts / Heritage Branding" },
+      { name:"Stark Bro’s Nurseries", link:"https://starkbros.com/", score:44, specialization:"General Fruit & Nut / High-Volume Retail" },
+      { name:"Mossy Oak Nativ Nurseries", link:"https://nativnurseries.com/", score:38, specialization:"Branded Wildlife Habitat / Seedlings" },
+      { name:"Chief River Nursery", link:"https://chiefrivernursery.com/", score:32, specialization:"Bare Root Hardwoods / Reforestation" },
+      { name:"Ty Ty Nursery", link:"https://tytyga.com/", score:36, specialization:"Diverse Fruit & Nut / Aggressive E-commerce" },
+      { name:"Gurney’s Seed & Nursery", link:"https://gurneys.com/", score:51, specialization:"General Gardening / Retail Giant" },
+      { name:"Morse Nursery", link:"https://morsenursery.com/", score:24, specialization:"Specialized Wildlife Hybrids / Drop Times" },
+      { name:"Blue Hill Wildlife Nursery", link:"https://bluehillwildlifenursery.com/", score:19, specialization:"Cold-Hardy Strains / Specialized Selection" },
+      { name:"One Green World", link:"https://onegreenworld.com/", score:45, specialization:"Rare & Unusual Edibles / Permaculture" },
+      { name:"Cold Stream Farm", link:"https://coldstreamfarm.net/", score:28, specialization:"Wholesale Bare Root / Wildlife Shrubs" },
+      { name:"Fedco Trees", link:"https://fedcoseeds.com/", score:43, specialization:"Organic / Cold-Hardy Specialists" },
+      { name:"Prairie Moon Nursery", link:"https://prairiemoon.com/", score:48, specialization:"Native Restoration / Ecosystem Focus" },
+      { name:"Direct Native Plants", link:"https://directnativeplants.com/", score:26, specialization:"Native Landscapes / Mail Order" },
+      { name:"Mail Order Natives", link:"https://mailordernatives.com/", score:22, specialization:"Southeast Natives / Biodiversity" },
+      { name:"Empire Chestnut", link:"https://empirechestnut.com/", score:18, specialization:"Regional Chestnut Specialists / Seed Stock" },
+      { name:"Chestnut Charlie’s", link:"https://chestnutcharlie.com/", score:16, specialization:"Organic Nut Production / Midwest Focus" },
+      { name:"Missouri Chestnuts", link:"https://missourichestnuts.com/", score:15, specialization:"Missouri-Specific Strains / Regional" },
+      { name:"Red Fern Farm", link:"https://redfernfarm.com/", score:21, specialization:"Permaculture / Multi-Species Focus" },
+      { name:"Wildlife Heritage Tree Nursery", link:"https://wildlifeheritagetrees.com/", score:12, specialization:"Heritage Strains / Habitat Focus" },
+      { name:"Possibility Place Nursery", link:"https://possibilityplace.com/", score:25, specialization:"Native Hardwoods / Ecological Focus" },
+      { name:"Reeseville Ridge Nursery", link:"https://reesevilleridge.com/", score:17, specialization:"Specialty Propagation / Rare Varieties" },
+      { name:"Ancient Roots Native Nursery", link:"https://ancientrootsnursery.com/", score:14, specialization:"Regional Natives / Restoration" },
+      { name:"Rarefind Nursery", link:"https://rarefindnursery.com/", score:29, specialization:"Rare Woody Plants / Collectors" },
+      { name:"Broken Arrow Nursery", link:"https://brokenarrownursery.com/", score:31, specialization:"Unique Shrubs / Horticulture Focus" },
+      { name:"Plant Delights Nursery", link:"https://plantdelights.com/", score:47, specialization:"Botanical Rarities / Educational Content" }
+    ];
+
+    // ---- Helpers ----
+    const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+
+    function polarToCartesian(cx, cy, r, angleRad){
+      return { x: cx + r * Math.cos(angleRad), y: cy + r * Math.sin(angleRad) };
+    }
+
+    function arcPath(cx, cy, rOuter, rInner, startAngle, endAngle){
+      const largeArc = (endAngle - startAngle) > Math.PI ? 1 : 0;
+      const p1 = polarToCartesian(cx, cy, rOuter, startAngle);
+      const p2 = polarToCartesian(cx, cy, rOuter, endAngle);
+      const p3 = polarToCartesian(cx, cy, rInner, endAngle);
+      const p4 = polarToCartesian(cx, cy, rInner, startAngle);
+      return [
+        `M ${p1.x.toFixed(3)} ${p1.y.toFixed(3)}`,
+        `A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${p2.x.toFixed(3)} ${p2.y.toFixed(3)}`,
+        `L ${p3.x.toFixed(3)} ${p3.y.toFixed(3)}`,
+        `A ${rInner} ${rInner} 0 ${largeArc} 0 ${p4.x.toFixed(3)} ${p4.y.toFixed(3)}`,
+        "Z"
+      ].join(" ");
+    }
+
+    function colorForIndex(i, n){
+      const hue = (i * (360 / n) + 210) % 360;
+      return `hsl(${hue} 78% 56%)`;
+    }
+
+    function pct(score, total){
+      return (score / total) * 100;
+    }
+    function fmtPct(p){
+      // show 1 decimal, but avoid "0.0%" noise for tiny slices
+      return (p >= 1 ? p.toFixed(1) : p.toFixed(2)) + "%";
+    }
+
+    // ---- Render ----
+    const svg = document.getElementById("chart");
+    const legend = document.getElementById("legend");
+    const tooltip = document.getElementById("tooltip");
+    const filterInput = document.getElementById("filter");
+
+    const total = data.reduce((a,d)=>a+d.score,0);
+    document.querySelector("#totalsChip strong").textContent = total.toString();
+    document.querySelector("#countChip strong").textContent = data.length.toString();
+
+    // Sort largest first
+    const items = [...data].sort((a,b)=>b.score - a.score);
+
+    const W = 520, H = 520;
+    const cx = W/2, cy = H/2;
+    const rOuter = 205;
+    const rInner = 125;
+    const pad = 0.012;
+
+    // Background rings
+    const rings = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    rings.innerHTML = `
+      <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+      <circle cx="${cx}" cy="${cy}" r="${rInner}" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
+    `;
+    svg.appendChild(rings);
+
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    svg.appendChild(g);
+
+    // Center label (updates on hover)
+    const centerG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    centerG.setAttribute("class", "centerLabel");
+    svg.appendChild(centerG);
+
+    function setCenterDefault(){
+      centerG.innerHTML = `
+        <text x="${cx}" y="${cy-10}" class="big">${total}</text>
+        <text x="${cx}" y="${cy+14}" class="small">Total Authority</text>
+        <text x="${cx}" y="${cy+34}" class="tiny">Market share = score ÷ total</text>
+      `;
+    }
+    function setCenterFor(d){
+      const p = fmtPct(pct(d.score, total));
+      centerG.innerHTML = `
+        <text x="${cx}" y="${cy-12}" class="big">${p}</text>
+        <text x="${cx}" y="${cy+12}" class="small">${d.name}</text>
+        <text x="${cx}" y="${cy+34}" class="tiny">Score: ${d.score} of ${total}</text>
+      `;
+    }
+    setCenterDefault();
+
+    // Build slices
+    let a0 = -Math.PI / 2;
+    const slices = [];
+
+    items.forEach((d, i) => {
+      const frac = d.score / total;
+      const a1 = a0 + (Math.PI * 2) * frac;
+
+      const start = a0 + pad;
+      const end = a1 - pad;
+
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", arcPath(cx, cy, rOuter, rInner, start, end));
+      const color = colorForIndex(i, items.length);
+
+      path.setAttribute("fill", color);
+      path.setAttribute("class", "slice");
+      path.setAttribute("tabindex", "0");
+      path.setAttribute("stroke", "rgba(255,255,255,.10)");
+      path.setAttribute("stroke-width", "1");
+
+      path.dataset.name = d.name;
+      path.dataset.link = d.link;
+      path.dataset.score = d.score;
+      path.dataset.specialization = d.specialization;
+      path.dataset.share = fmtPct(pct(d.score, total));
+
+      g.appendChild(path);
+      slices.push({ path, data: d, color });
+
+      a0 = a1;
+    });
+
+    function showTooltip(ev, d){
+      const share = fmtPct(pct(d.score, total));
+      tooltip.innerHTML = `
+        <p class="t1">${d.name}</p>
+        <p class="t2">
+          <strong style="color: var(--text);">Market share:</strong> ${share}<br/>
+          <strong style="color: var(--text);">Score:</strong> ${d.score} (of ${total})<br/>
+          <strong style="color: var(--text);">Specialization:</strong> ${d.specialization}
+        </p>
+      `;
+      const x = clamp(ev.clientX + 14, 10, window.innerWidth - 400);
+      const y = clamp(ev.clientY + 14, 10, window.innerHeight - 180);
+      tooltip.style.left = x + "px";
+      tooltip.style.top = y + "px";
+      tooltip.classList.add("show");
+      tooltip.setAttribute("aria-hidden", "false");
+    }
+    function hideTooltip(){
+      tooltip.classList.remove("show");
+      tooltip.setAttribute("aria-hidden", "true");
+    }
+    function openLink(url){
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Slice interactions
+    slices.forEach(({path, data: d}) => {
+      const onMove = (ev) => showTooltip(ev, d);
+
+      path.addEventListener("mousemove", onMove);
+      path.addEventListener("mouseenter", (ev) => { setCenterFor(d); showTooltip(ev, d); });
+      path.addEventListener("mouseleave", () => { hideTooltip(); setCenterDefault(); });
+      path.addEventListener("click", () => openLink(d.link));
+      path.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLink(d.link); }
+      });
+    });
+
+    // Legend render (includes market share)
+    function renderLegend(){
+      const list = document.createElement("div");
+      list.className = "legendList";
+
+      slices.forEach(({data: d, color}, idx) => {
+        const share = fmtPct(pct(d.score, total));
+        const item = document.createElement("div");
+        item.className = "item";
+        item.dataset.idx = idx;
+
+        item.innerHTML = `
+          <div class="swatch" style="background:${color}"></div>
+          <div class="meta">
+            <div class="nameRow">
+              <div class="name" title="${d.name}">${d.name}</div>
+              <div class="score">${d.score} · ${share}</div>
+            </div>
+            <div class="spec" title="${d.specialization}">${d.specialization}</div>
+            <a class="link" href="${d.link}" target="_blank" rel="noopener noreferrer">${d.link}</a>
+          </div>
+        `;
+
+        item.addEventListener("mouseenter", () => { focusOnly(d.name); setCenterFor(d); });
+        item.addEventListener("mouseleave", () => { focusOnly(null); setCenterDefault(); });
+        item.addEventListener("click", (e) => {
+          if (e.target.tagName.toLowerCase() !== "a") openLink(d.link);
+        });
+
+        list.appendChild(item);
+      });
+
+      legend.innerHTML = "";
+      legend.appendChild(list);
+    }
+    renderLegend();
+
+    // Highlight helper
+    function focusOnly(matchName){
+      slices.forEach(({path}) => {
+        if (!matchName) path.classList.remove("dim");
+        else path.classList.toggle("dim", path.dataset.name !== matchName);
+      });
+    }
+
+    // Filtering dims non-matching and hides legend rows
+    function applyFilter(q){
+      q = (q || "").trim().toLowerCase();
+      if (!q){
+        slices.forEach(({path}) => path.classList.remove("dim"));
+        document.querySelectorAll(".item").forEach(el => el.style.display = "");
+        return;
+      }
+
+      slices.forEach(({path}) => {
+        const name = path.dataset.name.toLowerCase();
+        const spec = path.dataset.specialization.toLowerCase();
+        const ok = name.includes(q) || spec.includes(q);
+        path.classList.toggle("dim", !ok);
+      });
+
+      document.querySelectorAll(".item").forEach((el) => {
+        const idx = +el.dataset.idx;
+        const d = slices[idx].data;
+        const ok = d.name.toLowerCase().includes(q) || d.specialization.toLowerCase().includes(q);
+        el.style.display = ok ? "" : "none";
+      });
+    }
+    filterInput.addEventListener("input", (e) => applyFilter(e.target.value));
+
+    window.addEventListener("scroll", hideTooltip, { passive: true });
+    window.addEventListener("resize", hideTooltip);
+  </script>
+</body>
+</html>
