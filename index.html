@@ -3,51 +3,135 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SEO Authority Chart (Dark Mode)</title>
+  <title>SEO Authority Analysis — Whitetail Hill Chestnuts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://whitetailhillchestnuts.com/favicon.ico" type="image/x-icon">
   <style>
     :root{
-      --bg:#0b0f14;
-      --text:#e7eefc;
-      --muted:#a9b6d3;
-      --shadow: 0 18px 60px rgba(0,0,0,.55);
-      --panelLine: rgba(255,255,255,.08);
-      --panelFill1: rgba(255,255,255,.06);
-      --panelFill2: rgba(255,255,255,.02);
-      --link: rgba(120,180,255,.95);
+      --primary:#2C5E3B;
+      --primary-dark:#1E4429;
+      --primary-light:#3A7A4E;
+      --secondary:#5C4033;
+      --secondary-light:#F5F0EB;
+      --accent:#E05915;
+      --accent-hover:#C44E12;
 
-      --surface:#0f1622;
-      --surface2:#0c121c;
+      --bg:#FFFFFF;
+      --bg-subtle:#F7FAF8;
+      --bg-card:#FFFFFF;
+      --text:#1A2A1E;
+      --text-secondary:#4A5D4F;
+      --muted:#6B7F70;
+      --border:rgba(44,94,59,.12);
+      --border-strong:rgba(44,94,59,.20);
+      --shadow: 0 4px 24px rgba(44,94,59,.08), 0 1px 3px rgba(0,0,0,.06);
+      --shadow-lg: 0 12px 40px rgba(44,94,59,.12), 0 2px 8px rgba(0,0,0,.06);
+      --link: #2C5E3B;
+
+      --surface:#FFFFFF;
+      --surface2:#F7FAF8;
     }
 
     *{ box-sizing:border-box; }
     body{
       margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
-      background:
-        radial-gradient(1200px 800px at 10% 0%, rgba(79,140,255,.12), transparent 55%),
-        radial-gradient(900px 600px at 95% 10%, rgba(255,120,180,.10), transparent 55%),
-        radial-gradient(900px 700px at 40% 100%, rgba(70,220,170,.10), transparent 55%),
-        var(--bg);
+      font-family: 'Open Sans', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-subtle);
       color:var(--text);
     }
 
-    .wrap{ max-width:1200px; margin:0 auto; padding:28px 18px 44px; }
+    /* ——— Brand bar — ENLARGED ——— */
+    .brand-bar{
+      background: var(--primary);
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-bar-left{
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .brand-bar img{
+      height: 48px;
+    }
+    .brand-bar .divider{
+      width: 1px;
+      height: 34px;
+      background: rgba(255,255,255,.25);
+    }
+    .brand-bar .bar-label{
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.95);
+    }
+    .brand-bar .btn-cta{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .4px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: filter 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .brand-bar .btn-cta:hover{
+      filter: brightness(90%);
+    }
+
+    @media (max-width: 600px){
+      .brand-bar{ padding: 12px 16px; }
+      .brand-bar img{ height: 36px; }
+      .brand-bar .bar-label{ font-size: 14px; }
+      .brand-bar .btn-cta{ padding: 10px 16px; font-size: 12px; }
+    }
+
+    .wrap{ max-width:1200px; margin:0 auto; padding:36px 24px 52px; }
 
     header{
       display:flex;
-      gap:14px;
+      gap:18px;
       justify-content:space-between;
       align-items:flex-end;
       flex-wrap:wrap;
-      margin-bottom:14px;
+      margin-bottom:22px;
     }
-    h1{ font-size:18px; margin:0; font-weight:700; }
-    .sub{
+    h1{
+      font-family: 'Roboto', sans-serif;
+      font-size: 28px;
       margin:0;
+      font-weight:900;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: .3px;
+    }
+    .sub{
+      margin:6px 0 0;
       color:var(--muted);
-      font-size:13px;
-      line-height:1.4;
+      font-size:15px;
+      line-height:1.55;
       max-width:90ch;
+    }
+    .sub strong{ color: var(--text-secondary); }
+
+    @media (max-width: 600px){
+      h1{ font-size: 22px; }
+      .sub{ font-size: 14px; }
     }
 
     .layout{
@@ -56,7 +140,7 @@
       grid-template-areas:
         "chart controls"
         "chart legend";
-      gap:16px;
+      gap:18px;
       align-items:start;
     }
     .controlsCard{ grid-area: controls; }
@@ -74,43 +158,52 @@
     }
 
     .card{
-      background: linear-gradient(180deg, var(--panelFill1), var(--panelFill2));
-      border: 1px solid var(--panelLine);
-      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       box-shadow: var(--shadow);
       overflow:hidden;
     }
 
     .hd{
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--panelLine);
-      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.01));
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--bg-card), var(--bg-subtle));
       display:flex;
       justify-content:space-between;
-      gap:10px;
+      gap:12px;
       align-items:center;
     }
 
     .title{
-      font-size: 13px;
-      letter-spacing:.25px;
-      color: var(--muted);
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      letter-spacing:.5px;
+      color: var(--primary);
       text-transform: uppercase;
+      font-weight: 700;
     }
 
     .chip{
       display:inline-flex;
       align-items:center;
       gap:8px;
-      padding: 7px 10px;
+      padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.10);
-      background: rgba(10,14,22,.55);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
       color: var(--muted);
-      font-size: 12px;
+      font-size: 13px;
       white-space:nowrap;
     }
-    .chip strong{ color: var(--text); font-weight: 700; }
+    .chip strong{ color: var(--primary); font-weight: 700; }
+
+    .chip--accent{
+      border-color: rgba(224,89,21,.2);
+      background: rgba(224,89,21,.06);
+      color: var(--accent);
+    }
+    .chip--accent strong{ color: var(--accent); font-weight: 800; font-size: 15px; }
 
     .btnChip{
       cursor:pointer;
@@ -118,17 +211,30 @@
       appearance: none;
       -webkit-appearance: none;
       font: inherit;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 16px;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      transition: filter 0.2s ease;
     }
+    .btnChip:hover{ filter: brightness(90%); }
     .btnChip[disabled]{
       cursor:not-allowed;
-      opacity:.55;
+      opacity:.35;
+      background: var(--muted);
     }
 
     .chartArea{
-      padding: 14px 10px 16px;
+      padding: 18px 14px 20px;
       display:grid;
       place-items:center;
-      background: radial-gradient(700px 420px at 50% 45%, rgba(255,255,255,.06), transparent 65%);
+      background: radial-gradient(500px 350px at 50% 45%, rgba(44,94,59,.04), transparent 65%);
     }
     svg{ display:block; width: min(520px, 92vw); height: auto; }
 
@@ -136,30 +242,30 @@
       cursor: pointer;
       transition: transform .12s ease, filter .12s ease, opacity .12s ease;
       transform-origin: 260px 260px;
-      filter: drop-shadow(0 6px 16px rgba(0,0,0,.35));
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,.15));
       outline: none;
     }
-    .slice:hover{ transform: scale(1.015); filter: drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
+    .slice:hover{ transform: scale(1.015); filter: drop-shadow(0 8px 18px rgba(0,0,0,.22)); }
     .slice.dim{ opacity: .22; }
     .slice.mutedByActive{ opacity: .30; }
     .slice.active{
       opacity: 1;
-      stroke: rgba(255,255,255,.55) !important;
-      stroke-width: 2 !important;
-      filter: drop-shadow(0 12px 28px rgba(0,0,0,.65));
+      stroke: var(--primary) !important;
+      stroke-width: 2.5 !important;
+      filter: drop-shadow(0 10px 22px rgba(0,0,0,.25));
     }
 
     .centerLabel{ text-anchor: middle; dominant-baseline: middle; pointer-events:none; }
-    .centerLabel .big{ font-size: 24px; font-weight: 800; fill: var(--text); }
-    .centerLabel .small{ font-size: 12px; fill: var(--muted); }
-    .centerLabel .tiny{ font-size: 11px; fill: rgba(169,182,211,.9); }
+    .centerLabel .big{ font-family:'Roboto',sans-serif; font-size: 28px; font-weight: 900; fill: var(--primary); }
+    .centerLabel .small{ font-family:'Open Sans',sans-serif; font-size: 14px; fill: var(--text-secondary); font-weight: 600; }
+    .centerLabel .tiny{ font-family:'Open Sans',sans-serif; font-size: 12px; fill: var(--muted); }
 
     .selectionBar{
-      padding: 10px 16px 12px;
-      border-top: 1px solid var(--panelLine);
-      background: rgba(10,14,22,.35);
+      padding: 12px 20px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--secondary-light);
       display:flex;
-      gap:10px;
+      gap:12px;
       align-items:center;
       justify-content:space-between;
       flex-wrap:wrap;
@@ -173,11 +279,13 @@
     }
     .selectionBar .label{
       color: var(--muted);
-      font-size: 12px;
+      font-size: 14px;
+      font-weight: 600;
     }
     .selectionBar .value{
-      font-size: 12px;
-      color: var(--text);
+      font-family: 'Roboto', sans-serif;
+      font-size: 15px;
+      color: var(--primary);
       font-weight: 700;
       min-width: 0;
       overflow:hidden;
@@ -185,86 +293,110 @@
       white-space: nowrap;
       max-width: 52ch;
     }
-    .selectionBar .meta{
+    .selectionBar .sel-meta{
       color: var(--muted);
-      font-size: 12px;
+      font-size: 13px;
       white-space:nowrap;
     }
     .selectionBar a{
-      color: var(--link);
-      font-size: 12px;
+      color: #FFFFFF;
+      font-family: 'Roboto', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
       text-decoration: none;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(10,14,22,.55);
-      padding: 7px 10px;
-      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      padding: 8px 16px;
+      border-radius: 4px;
       white-space:nowrap;
+      text-transform: uppercase;
+      letter-spacing: .3px;
+      transition: filter 0.2s ease;
     }
-    .selectionBar a:hover{ text-decoration: underline; }
+    .selectionBar a:hover{ filter: brightness(90%); }
 
-    .legendTop{ padding: 10px 12px 14px; }
-    .search{ width: 100%; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .legendTop{ padding: 14px 18px 16px; }
+    .search{ width: 100%; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
     .search input{
       flex: 1 1 260px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(10,14,22,.55);
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
       color: var(--text);
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px;
       outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
     }
-    .search input::placeholder{ color: rgba(169,182,211,.7); }
-    .note{ color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .search input:focus{
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(44,94,59,.12);
+    }
+    .search input::placeholder{ color: var(--muted); }
+    .note{ color: var(--muted); font-size: 13px; line-height: 1.45; }
 
-    .legend{ padding: 10px 12px 14px; }
-    .legendList{ margin-top: 0; display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px 12px; }
+    .legend{ padding: 12px 14px 18px; }
+    .legendList{ margin-top: 0; display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 14px; }
     @media (max-width: 980px){ .legendList{ grid-template-columns: 1fr; } }
 
     .item{
-      display:flex; gap:10px; align-items:flex-start;
-      padding: 10px 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,.08);
-      background: rgba(10,14,22,.35);
-      transition: background .12s ease, border-color .12s ease, transform .12s ease;
+      display:flex; gap:12px; align-items:flex-start;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      transition: background .12s ease, border-color .12s ease, transform .12s ease, box-shadow .12s ease;
       cursor:pointer;
     }
     .item:hover{
-      background: rgba(255,255,255,.04);
-      border-color: rgba(255,255,255,.14);
+      background: var(--secondary-light);
+      border-color: var(--border-strong);
       transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(44,94,59,.08);
     }
     .item.activeRow{
-      border-color: rgba(255,255,255,.22);
-      background: rgba(255,255,255,.05);
+      border-color: var(--primary);
+      background: rgba(44,94,59,.05);
+      box-shadow: 0 0 0 2px rgba(44,94,59,.12);
     }
 
+    /* Highlight WHC row */
+    .item.whc-highlight{
+      border-color: var(--accent);
+      background: rgba(224,89,21,.04);
+    }
+    .item.whc-highlight .name{ color: var(--accent); }
+
     .swatch{
-      width: 12px; height: 12px;
+      width: 14px; height: 14px;
       border-radius: 3px;
-      margin-top: 3px;
-      box-shadow: 0 0 0 1px rgba(255,255,255,.12);
+      margin-top: 4px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.1);
       flex: 0 0 auto;
     }
-    .meta{ min-width:0; display:flex; flex-direction:column; gap:4px; }
+    .i-meta{ min-width:0; display:flex; flex-direction:column; gap:4px; flex: 1; }
     .nameRow{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
     .name{
-      font-size: 13px; font-weight: 700; color: var(--text);
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px; font-weight: 700; color: var(--text);
       min-width: 0; overflow:hidden; text-overflow: ellipsis; white-space: nowrap;
     }
-    .score{ font-size: 12px; color: var(--muted); white-space:nowrap; }
+    .score{ font-size: 13px; color: var(--muted); white-space:nowrap; font-weight: 600; }
     .spec{
-      font-size: 12px; color: rgba(169,182,211,.9);
+      font-size: 13px; color: var(--text-secondary);
       overflow:hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-style: italic;
     }
     .link{
-      font-size: 12px; color: var(--link);
+      font-size: 13px; color: var(--link);
       text-decoration: none;
       overflow:hidden; text-overflow: ellipsis; white-space: nowrap;
       width: fit-content;
       max-width: 100%;
+      font-weight: 600;
     }
-    .link:hover{ text-decoration: underline; }
+    .link:hover{ text-decoration: underline; color: var(--primary-dark); }
 
     .tooltip{
       position: fixed;
@@ -273,18 +405,30 @@
       opacity: 0;
       transform: translateY(8px);
       transition: opacity .12s ease, transform .12s ease;
-      padding: 10px 12px;
-      max-width: 380px;
-      border-radius: 12px;
-      background: rgba(9, 12, 18, .92);
-      border: 1px solid rgba(255,255,255,.14);
-      box-shadow: 0 18px 50px rgba(0,0,0,.6);
-      backdrop-filter: blur(8px);
+      padding: 14px 16px;
+      max-width: 400px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
     }
     .tooltip.show{ opacity: 1; transform: translateY(0); }
-    .tooltip .t1{ font-size: 13px; font-weight: 800; margin:0 0 4px; }
-    .tooltip .t2{ font-size: 12px; color: var(--muted); margin:0; line-height: 1.35; }
+    .tooltip .t1{
+      font-family: 'Roboto', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      margin:0 0 8px;
+      color: var(--primary);
+    }
+    .tooltip .t2{
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin:0;
+      line-height: 1.5;
+    }
+    .tooltip .t2 strong{ color: var(--text); }
 
+    /* Sticky chart behavior */
     @media (min-width: 981px){
       .chartCard{
         position: sticky;
@@ -297,40 +441,87 @@
     @media (max-width: 980px){
       .chartCard{
         position: sticky;
-        top: 10px;
+        top: 0px;
         z-index: 50;
-        background: linear-gradient(180deg, var(--surface), var(--surface2));
+        background: var(--bg-card);
+        border-radius: 0;
       }
-
-      .chartCard .hd{
-        background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
-      }
-      .chartCard .chartArea{
-        background:
-          radial-gradient(700px 420px at 50% 45%, rgba(255,255,255,.04), rgba(0,0,0,0) 65%),
-          linear-gradient(180deg, var(--surface), var(--surface2));
-      }
-      .chartCard .selectionBar{
-        background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
-      }
-
       svg{ width: min(420px, 92vw); }
+    }
+
+    /* WHC callout banner */
+    .whc-callout{
+      background: linear-gradient(135deg, rgba(44,94,59,.06), rgba(224,89,21,.04));
+      border: 1px solid rgba(224,89,21,.2);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .whc-callout-icon{
+      width: 42px;
+      height: 42px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .whc-callout-icon svg{ width: 22px; height: 22px; }
+    .whc-callout-text{
+      flex: 1;
+      min-width: 200px;
+    }
+    .whc-callout-text strong{
+      font-family: 'Roboto', sans-serif;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .whc-callout-text p{
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
   </style>
 </head>
 
 <body>
+  <!-- Brand Navigation Bar -->
+  <div class="brand-bar">
+    <div class="brand-bar-left">
+      <img src="https://whitetailhillchestnuts.com/cdn/shop/files/Wide_Logo_White_Transparent_230x.png?v=1634233159" alt="Whitetail Hill Chestnuts">
+      <div class="divider"></div>
+      <span class="bar-label">SEO Authority Analysis</span>
+    </div>
+    <a class="btn-cta" href="mailto:joshuaalaningram@gmail.com?subject=Re%3A%20Whitetail%20Hill%20Chestnuts%20Growth%20Audit&body=Hey%20%E2%80%94%20I%20reviewed%20the%20audit.%20Let%E2%80%99s%20talk%20about%20next%20steps.">Get in Touch</a>
+  </div>
+
   <div class="wrap">
     <header>
       <div>
-        <h1>Market share by SEO Authority</h1>
+        <h1>Market Share by SEO Authority</h1>
         <p class="sub">
-          Market share is computed as <strong>score ÷ total score</strong>. Tap/click a slice or a row to lock selection.
-          Websites only open when you click the website link.
+          Whitetail Hill Chestnuts ranks <strong>#24 out of 26</strong> competitors by Domain Authority. Market share is computed as <strong>score ÷ total score</strong>. Tap/click a slice or row to lock selection. Websites only open when you click the link.
         </p>
       </div>
-      <div class="chip" id="totalsChip">Total score: <strong>—</strong></div>
+      <div class="chip chip--accent" id="totalsChip">Total score: <strong>—</strong></div>
     </header>
+
+    <!-- WHC Callout -->
+    <div class="whc-callout">
+      <div class="whc-callout-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="whc-callout-text">
+        <strong>Domain Authority Deficit Identified</strong>
+        <p>With a score of 14, Whitetail Hill Chestnuts holds only 1.8% of total SEO authority in this competitive set — forcing overbidding on branded Google Ads to defend organic territory that competitors capture for free.</p>
+      </div>
+    </div>
 
     <div class="layout">
       <section class="card controlsCard">
@@ -351,7 +542,7 @@
           <div class="title">Market Share Percentage</div>
           <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
             <div class="chip" id="countChip">Websites: <strong>—</strong></div>
-            <button class="chip btnChip" id="clearBtn" disabled type="button" title="Clear selected website">Clear</button>
+            <button class="btnChip" id="clearBtn" disabled type="button" title="Clear selected website">Clear</button>
           </div>
         </div>
 
@@ -363,7 +554,7 @@
           <div class="left">
             <span class="label">Selected:</span>
             <span class="value" id="selectedName">None</span>
-            <span class="meta" id="selectedMeta"></span>
+            <span class="sel-meta" id="selectedMeta"></span>
           </div>
           <div class="right" id="selectedLinkWrap"></div>
         </div>
@@ -435,21 +626,12 @@
     function pct(score, total){ return (score / total) * 100; }
     function fmtPct(p){ return (p >= 1 ? p.toFixed(1) : p.toFixed(2)) + "%"; }
 
-    // ---- COLOR RAMP (FIXED PER YOUR REQUEST) ---------------------------------
-    // You said:
-    //   - You are seeing FOUR blues
-    //   - You want ONLY THREE blues: light -> blue -> dark
-    //   - Remove the lightest blue
-    //   - The "4th" slot should become DARK GREEN (not another blue/cyan/teal)
-    //
-    // The clean way to guarantee that visually is to make the first 4 slices
-    // DISCRETE colors (3 blues + 1 dark green), then continue the gradient after.
+    // ---- COLOR RAMP (PRESERVED FROM ORIGINAL) ----
     function colorForIndex(i, n){
-      // Exactly 3 blues, then the next slice is dark green:
-      const BLUE_LIGHT = { h: 208, s: 88, l: 56 }; // light blue (not the very lightest)
-      const BLUE_MID   = { h: 214, s: 86, l: 48 }; // blue
-      const BLUE_DARK  = { h: 225, s: 84, l: 38 }; // dark blue
-      const GREEN_DARK = { h: 132, s: 62, l: 30 }; // dark green (replaces the "extra blue")
+      const BLUE_LIGHT = { h: 208, s: 88, l: 56 };
+      const BLUE_MID   = { h: 214, s: 86, l: 48 };
+      const BLUE_DARK  = { h: 225, s: 84, l: 38 };
+      const GREEN_DARK = { h: 132, s: 62, l: 30 };
 
       const hsl = (c) => `hsl(${c.h} ${c.s}% ${c.l}%)`;
 
@@ -458,20 +640,18 @@
       if (i === 2) return hsl(BLUE_DARK);
       if (i === 3) return hsl(GREEN_DARK);
 
-      // After that, run a smooth gradient from green -> yellow -> orange -> red.
-      // We re-normalize t so the remaining slices span 0..1.
       const remaining = Math.max(1, n - 4);
-      const t = (i - 4) / (remaining - 1); // 0..1 (or NaN if remaining==1; handled below)
+      const t = (i - 4) / (remaining - 1);
       const tt = Number.isFinite(t) ? Math.max(0, Math.min(1, t)) : 0;
 
       const stops = [
-        { t: 0.00, h: 110, s: 62, l: 46 },  // green (regular)
-        { t: 0.20, h:  72, s: 76, l: 50 },  // yellow-green
-        { t: 0.36, h:  54, s: 84, l: 52 },  // yellow
-        { t: 0.52, h:  44, s: 84, l: 50 },  // warm yellow / amber
-        { t: 0.70, h:  30, s: 82, l: 47 },  // orange
-        { t: 0.88, h:  10, s: 80, l: 42 },  // red-orange
-        { t: 1.00, h: 350, s: 80, l: 36 },  // deep red
+        { t: 0.00, h: 110, s: 62, l: 46 },
+        { t: 0.20, h:  72, s: 76, l: 50 },
+        { t: 0.36, h:  54, s: 84, l: 52 },
+        { t: 0.52, h:  44, s: 84, l: 50 },
+        { t: 0.70, h:  30, s: 82, l: 47 },
+        { t: 0.88, h:  10, s: 80, l: 42 },
+        { t: 1.00, h: 350, s: 80, l: 36 },
       ];
 
       const lerp = (a, b, u) => a + (b - a) * u;
@@ -496,7 +676,7 @@
 
       return `hsl(${h.toFixed(1)} ${s.toFixed(1)}% ${l.toFixed(1)}%)`;
     }
-    // ------------------------------------------------------------------------
+    // ---- END COLOR RAMP ----
 
     const svg = document.getElementById("chart");
     const legend = document.getElementById("legend");
@@ -558,7 +738,7 @@
       const share = fmtPct(pct(d.score, total));
       selectedNameEl.textContent = d.name;
       selectedMetaEl.textContent = `· ${d.score} score · ${share} share`;
-      selectedLinkWrap.innerHTML = `<a href="${d.link}" target="_blank" rel="noopener noreferrer">Open website</a>`;
+      selectedLinkWrap.innerHTML = `<a href="${d.link}" target="_blank" rel="noopener noreferrer">Open Website ↗</a>`;
       clearBtn.disabled = false;
     }
 
@@ -568,29 +748,30 @@
 
     function setCenterDefault(){
       centerG.innerHTML = `
-        <text x="${cx}" y="${cy-10}" class="big">${total}</text>
+        <text x="${cx}" y="${cy-12}" class="big">${total}</text>
         <text x="${cx}" y="${cy+14}" class="small">Total Authority</text>
-        <text x="${cx}" y="${cy+34}" class="tiny">Market share = score ÷ total</text>
+        <text x="${cx}" y="${cy+36}" class="tiny">Market share = score ÷ total</text>
       `;
     }
     function setCenterFor(d){
       const p = fmtPct(pct(d.score, total));
       centerG.innerHTML = `
-        <text x="${cx}" y="${cy-12}" class="big">${p}</text>
+        <text x="${cx}" y="${cy-14}" class="big">${p}</text>
         <text x="${cx}" y="${cy+12}" class="small">${d.name}</text>
-        <text x="${cx}" y="${cy+34}" class="tiny">Score: ${d.score} of ${total}</text>
+        <text x="${cx}" y="${cy+36}" class="tiny">Score: ${d.score} of ${total}</text>
       `;
     }
 
     function showTooltip(ev, d){
       const share = fmtPct(pct(d.score, total));
+      const isWHC = d.name === "Whitetail Hill Chestnuts";
       tooltip.innerHTML = `
-        <p class="t1">${d.name}</p>
+        <p class="t1"${isWHC ? ' style="color:#E05915"' : ''}>${d.name}</p>
         <p class="t2">
-          <strong style="color: var(--text);">Market share:</strong> ${share}<br/>
-          <strong style="color: var(--text);">Score:</strong> ${d.score} (of ${total})<br/>
-          <strong style="color: var(--text);">Specialization:</strong> ${d.specialization}<br/>
-          <span style="color: rgba(169,182,211,.9);">Tip:</span> click/tap to select
+          <strong>Market share:</strong> ${share}<br/>
+          <strong>Score:</strong> ${d.score} (of ${total})<br/>
+          <strong>Specialization:</strong> ${d.specialization}<br/>
+          <span style="color: var(--muted);">Tip:</span> click/tap to select
         </p>
       `;
       const x = clamp(ev.clientX + 14, 10, window.innerWidth - 400);
@@ -607,8 +788,8 @@
 
     const rings = document.createElementNS("http://www.w3.org/2000/svg", "g");
     rings.innerHTML = `
-      <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-      <circle cx="${cx}" cy="${cy}" r="${rInner}" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
+      <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="rgba(44,94,59,.12)" stroke-width="1"/>
+      <circle cx="${cx}" cy="${cy}" r="${rInner}" fill="none" stroke="rgba(44,94,59,.15)" stroke-width="1"/>
     `;
     svg.appendChild(rings);
 
@@ -633,7 +814,7 @@
       path.setAttribute("fill", color);
       path.setAttribute("class", "slice");
       path.setAttribute("tabindex", "0");
-      path.setAttribute("stroke", "rgba(255,255,255,.10)");
+      path.setAttribute("stroke", "rgba(255,255,255,.6)");
       path.setAttribute("stroke-width", "1");
 
       path.dataset.name = d.name;
@@ -698,15 +879,16 @@
 
       slices.forEach(({data: d, color}, idx) => {
         const share = fmtPct(pct(d.score, total));
+        const isWHC = d.name === "Whitetail Hill Chestnuts";
         const item = document.createElement("div");
-        item.className = "item";
+        item.className = "item" + (isWHC ? " whc-highlight" : "");
         item.dataset.idx = idx;
 
         item.innerHTML = `
           <div class="swatch" style="background:${color}"></div>
-          <div class="meta">
+          <div class="i-meta">
             <div class="nameRow">
-              <div class="name" title="${d.name}">${d.name}</div>
+              <div class="name" title="${d.name}">${d.name}${isWHC ? ' <span style="font-size:11px;color:#E05915;font-weight:700;">(YOUR SITE)</span>' : ''}</div>
               <div class="score">${d.score} · ${share}</div>
             </div>
             <div class="spec" title="${d.specialization}">${d.specialization}</div>
